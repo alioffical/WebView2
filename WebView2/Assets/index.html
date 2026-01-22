@@ -1,0 +1,45 @@
+﻿<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <style>
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            overflow: hidden;
+        }
+
+        #wrap {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        #glow {
+            position: absolute;
+            inset: 0;
+        }
+
+        #icon {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            #icon img {
+                width: 52%;
+                height: 52%;
+            }
+    </style>
+</head>
+<body>
+    <div id="wrap"> <div id="glow"></div> <div id="icon"> <img id="mic" src="https://appassets/mic-icon.svg" /> </div> </div>
+    <script src="https://appassets/lottie.min.js"></script>
+    <script>let anim = null; async function init()
+        { const res = await fetch("https://appassets/overlay-glow.json"); const glowJson = await res.json(); anim = lottie.loadAnimation({ container: document.getElementById("glow"), renderer: "svg", loop: true, autoplay: true, animationData: glowJson }); } function startGlow() { if (anim) anim.play(); } function stopGlow() { if (anim) anim.stop(); } window.startGlow = startGlow; window.stopGlow = stopGlow; init();</script>
+</body>
+</html>
